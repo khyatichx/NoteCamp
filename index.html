@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  NoteCamp – Campus Resource Exchange                     ║
+  ║  Student  : KHYATI CHAKRABORTY                           ║
+  ║  Reg. No. : 24BCE2037                                    ║
+  ║  Course   : BCSE203E – Web Programming                   ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteCamp – 24BCE2037 | KHYATI CHAKRABORTY</title>
+  <link rel="stylesheet" href="24BCE2037_L1_MP_KHYATI_DARKSTYLE_CSS.css" id="khyati-themeStylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body id="bce2037-body">
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav class="navbar" id="khyati-navbar">
+    <div class="nav-brand" id="bce2037-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">NoteCamp</span>
+    </div>
+
+    <ul class="nav-links" id="khyati-navLinks">
+      <li><a href="#" onclick="KHYATI_showPage('home')"      class="nav-link active" data-khyati-page="home">Home</a></li>
+      <li><a href="#" onclick="KHYATI_showPage('library')"   class="nav-link"        data-khyati-page="library">Library</a></li>
+      <li><a href="#" onclick="KHYATI_showPage('books')"     class="nav-link"        data-khyati-page="books">Books</a></li>
+      <li><a href="#" onclick="KHYATI_showPage('upload')"    class="nav-link"        data-khyati-page="upload">Upload</a></li>
+      <li><a href="#" onclick="KHYATI_showPage('dashboard')" class="nav-link"        data-khyati-page="dashboard">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-actions" id="bce2037-navActions">
+      <button class="theme-toggle" id="khyati-themeToggle" onclick="KHYATI_toggleTheme()" title="Toggle theme">🌙</button>
+      <button class="btn-outline" onclick="KHYATI_openModal('bce2037-loginModal')"    id="khyati-loginBtn">Login</button>
+      <button class="btn-primary" onclick="KHYATI_openModal('bce2037-registerModal')" id="khyati-registerBtn">Join Free</button>
+      <div class="user-pill hidden" id="khyati-userPill">
+        <span class="user-avatar" id="bce2037-userAvatar">K</span>
+        <span id="khyati-userName">KHYATI</span>
+        <button onclick="KHYATICHAKRABORTY_logout()" class="logout-btn">✕</button>
+      </div>
+    </div>
+
+    <button class="hamburger" id="bce2037-hamburger" onclick="KHYATI_toggleMenu()">☰</button>
+  </nav>
+
+  <!-- ══════════════════ HOME PAGE ══════════════════ -->
+  <div class="page active" id="khyati-page-home">
+    <section class="hero" id="bce2037-hero">
+      <div class="hero-bg-grid"></div>
+
+      <div class="hero-content" id="khyati-heroContent">
+        <div class="hero-badge">📚 Campus Resource Exchange</div>
+        <h1 class="hero-title">
+          Share notes.<br/>
+          <em>Lend books.</em><br/>
+          Ace together.
+        </h1>
+        <p class="hero-sub">
+          NoteCamp — is the centralized hub for your campus. Upload study materials, find course
+          notes, and borrow or rent textbooks without the chaos of WhatsApp groups.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-hero"       onclick="KHYATI_openModal('bce2037-registerModal')">Get Started Free</button>
+          <button class="btn-hero-ghost" onclick="KHYATI_showPage('library')">Browse Library →</button>
+        </div>
+        <div class="hero-stats" id="bce2037-heroStats">
+          <div class="stat"><span class="stat-num" id="khyati-statNotes">142</span><span class="stat-label">Notes Shared</span></div>
+          <div class="stat-sep">|</div>
+          <div class="stat"><span class="stat-num" id="khyati-statBooks">87</span><span class="stat-label">Books Listed</span></div>
+          <div class="stat-sep">|</div>
+          <div class="stat"><span class="stat-num" id="khyati-statUsers">310</span><span class="stat-label">Students</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="bce2037-heroVisual">
+        <div class="floating-card fc1">
+          <div class="fc-icon">📄</div>
+          <div class="fc-text"><strong>Data Structures</strong><br/>CS2001 • 24 pages</div>
+        </div>
+        <div class="floating-card fc2">
+          <div class="fc-icon">⭐</div>
+          <div class="fc-text"><strong>4.9</strong> rated resource</div>
+        </div>
+        <div class="floating-card fc3">
+          <div class="fc-icon">📖</div>
+          <div class="fc-text"><strong>DBMS Textbook</strong><br/>₹15/week</div>
+        </div>
+        <div class="floating-card fc4">
+          <div class="fc-icon">🎓</div>
+          <div class="fc-text">New upload by <strong>KHYATI C.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="khyati-featuresSection">
+      <h2 class="section-title">Everything your campus needs</h2>
+      <div class="features-grid" id="bce2037-featuresGrid">
+        <div class="feature-card khyati-feat-upload">
+          <div class="feat-icon">📤</div>
+          <h3>Upload Notes</h3>
+          <p>Share your well-crafted notes and summaries with peers. Tag by subject and course code for easy discovery.</p>
+        </div>
+        <div class="feature-card khyati-feat-library">
+          <div class="feat-icon">🗂️</div>
+          <h3>Resource Library</h3>
+          <p>Browse a growing collection of student-made materials organised by subject, course, and ratings.</p>
+        </div>
+        <div class="feature-card khyati-feat-rental">
+          <div class="feat-icon">📦</div>
+          <h3>Book Rental</h3>
+          <p>List your semester textbooks for rent or borrowing. Save money and reduce waste within your campus.</p>
+        </div>
+        <div class="feature-card khyati-feat-review">
+          <div class="feat-icon">⭐</div>
+          <h3>Reviews &amp; Ratings</h3>
+          <p>Rate resources and leave feedback so the most useful content rises to the top for everyone.</p>
+        </div>
+        <div class="feature-card khyati-feat-search">
+          <div class="feat-icon">🔍</div>
+          <h3>Smart Search</h3>
+          <p>Find exactly what you need by subject name, course code, or keyword — instantly.</p>
+        </div>
+        <div class="feature-card khyati-feat-auth">
+          <div class="feat-icon">🔒</div>
+          <h3>Secure Access</h3>
+          <p>Campus-only accounts keep the platform trustworthy. Only verified students can upload and access materials.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════ LIBRARY PAGE ══════════════════ -->
+  <div class="page" id="khyati-page-library">
+    <div class="inner-page">
+      <div class="page-header">
+        <h2 class="page-title">Resource Library</h2>
+        <p class="page-sub">Browse and download study materials shared by your peers.</p>
+      </div>
+      <div class="search-bar-row" id="bce2037-librarySearchRow">
+        <input  type="text" class="search-input" id="khyati-librarySearch"
+                placeholder="Search by subject, course code, or keyword…"
+                oninput="KHYATI_filterNotes()" />
+        <select class="search-select" id="bce2037-subjectFilter" onchange="KHYATI_filterNotes()">
+          <option value="">All Subjects</option>
+          <option value="Data Structures">Data Structures</option>
+          <option value="DBMS">DBMS</option>
+          <option value="OS">Operating Systems</option>
+          <option value="Networks">Networks</option>
+          <option value="Maths">Engineering Maths</option>
+          <option value="Physics">Physics</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="khyati-notesGrid"><!-- rendered by KHYATI_renderNotes() --></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ BOOKS PAGE ══════════════════ -->
+  <div class="page" id="khyati-page-books">
+    <div class="inner-page">
+      <div class="page-header">
+        <h2 class="page-title">Book Rental &amp; Lending</h2>
+        <p class="page-sub">Find textbooks available to borrow or rent within your campus.</p>
+      </div>
+      <div class="search-bar-row" id="bce2037-bookSearchRow">
+        <input  type="text" class="search-input" id="khyati-bookSearch"
+                placeholder="Search books by title or author…"
+                oninput="KHYATI_filterBooks()" />
+        <select class="search-select" id="bce2037-bookTypeFilter" onchange="KHYATI_filterBooks()">
+          <option value="">All Types</option>
+          <option value="Rent">For Rent</option>
+          <option value="Lend">For Lending</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="khyati-booksGrid"><!-- rendered by KHYATI_renderBooks() --></div>
+      <div class="list-action-row" id="bce2037-addBookRow">
+        <button class="btn-primary"
+                onclick="KHYATICHAKRABORTY_requireAuth(() => KHYATI_openModal('bce2037-addBookModal'))">
+          + List Your Book
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ UPLOAD PAGE ══════════════════ -->
+  <div class="page" id="khyati-page-upload">
+    <div class="inner-page narrow">
+      <div class="page-header">
+        <h2 class="page-title">Upload Study Material</h2>
+        <p class="page-sub">Share your notes with the campus community.</p>
+      </div>
+      <form class="upload-form" id="bce2037-uploadForm" onsubmit="KHYATI_handleUpload(event)">
+        <div class="form-group">
+          <label>Subject Name</label>
+          <input type="text" id="khyati-upSubject" placeholder="e.g., Data Structures" required />
+        </div>
+        <div class="form-group">
+          <label>Course Code</label>
+          <input type="text" id="khyati-upCode" placeholder="e.g., CS2001" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="khyati-upDesc" rows="4" placeholder="Briefly describe your notes…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Attach File (PDF / DOCX / PPTX)</label>
+          <div class="file-drop" id="bce2037-fileDrop"
+               onclick="document.getElementById('khyati-fileInput').click()">
+            <div class="file-drop-icon">📁</div>
+            <p>Click or drag &amp; drop your file here</p>
+            <span class="file-drop-hint">Max 20 MB</span>
+          </div>
+          <input type="file" id="khyati-fileInput" accept=".pdf,.docx,.pptx"
+                 style="display:none" onchange="KHYATI_handleFileSelect(event)" />
+          <div class="file-selected hidden" id="bce2037-fileSelected"></div>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Publish Notes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DASHBOARD PAGE ══════════════════ -->
+  <div class="page" id="khyati-page-dashboard">
+    <div class="inner-page">
+      <div class="page-header">
+        <h2 class="page-title">My Dashboard</h2>
+        <p class="page-sub">Manage your uploads and book listings.</p>
+      </div>
+      <div class="dash-grid" id="bce2037-dashGrid">
+        <div class="dash-card" id="khyati-myUploadsCard">
+          <h3>My Uploads</h3>
+          <div id="bce2037-myNotesList" class="mini-list"></div>
+          <button class="btn-outline btn-sm" onclick="KHYATI_showPage('upload')">+ Upload New</button>
+        </div>
+        <div class="dash-card" id="khyati-myBooksCard">
+          <h3>My Book Listings</h3>
+          <div id="bce2037-myBooksList" class="mini-list"></div>
+          <button class="btn-outline btn-sm" onclick="KHYATI_openModal('bce2037-addBookModal')">+ Add Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ MODALS ══════════════════ -->
+
+  <!-- Login Modal -->
+  <div class="modal-overlay hidden" id="bce2037-loginModal"
+       onclick="KHYATI_closeModalOnBg(event,'bce2037-loginModal')">
+    <div class="modal" id="khyati-loginBox">
+      <button class="modal-close" onclick="KHYATI_closeModal('bce2037-loginModal')">✕</button>
+      <h2 class="modal-title">Welcome Back</h2>
+      <p class="modal-sub">Login to access your campus resources.</p>
+      <div class="form-group">
+        <label>Email / Username</label>
+        <input type="text"     id="khyati-loginEmail"     placeholder="student@campus.edu" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="bce2037-loginPassword" placeholder="••••••••" />
+      </div>
+      <div class="modal-error hidden" id="khyati-loginError">Invalid credentials. Please try again.</div>
+      <button class="btn-primary btn-full" onclick="KHYATICHAKRABORTY_handleLogin()">Login</button>
+      <p class="modal-switch">New here?
+        <a href="#" onclick="KHYATI_switchModal('bce2037-loginModal','bce2037-registerModal')">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal-overlay hidden" id="bce2037-registerModal"
+       onclick="KHYATI_closeModalOnBg(event,'bce2037-registerModal')">
+    <div class="modal" id="khyati-registerBox">
+      <button class="modal-close" onclick="KHYATI_closeModal('bce2037-registerModal')">✕</button>
+      <h2 class="modal-title">Join NoteCamp</h2>
+      <p class="modal-sub">Create your free campus account.</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text"     id="khyati-regName"      placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email"    id="bce2037-regEmail"    placeholder="student@campus.edu" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="khyati-regPassword"  placeholder="Min. 6 characters" />
+      </div>
+      <div class="modal-error hidden" id="bce2037-registerError"></div>
+      <button class="btn-primary btn-full" onclick="KHYATICHAKRABORTY_handleRegister()">Create Account</button>
+      <p class="modal-switch">Already a member?
+        <a href="#" onclick="KHYATI_switchModal('bce2037-registerModal','bce2037-loginModal')">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-overlay hidden" id="bce2037-addBookModal"
+       onclick="KHYATI_closeModalOnBg(event,'bce2037-addBookModal')">
+    <div class="modal" id="khyati-addBookBox">
+      <button class="modal-close" onclick="KHYATI_closeModal('bce2037-addBookModal')">✕</button>
+      <h2 class="modal-title">List a Book</h2>
+      <p class="modal-sub">Let other students know your book is available.</p>
+      <div class="form-group">
+        <label>Book Title</label>
+        <input type="text"   id="khyati-bookTitle"   placeholder="e.g., Introduction to Algorithms" />
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text"   id="bce2037-bookAuthor" placeholder="e.g., Cormen et al." />
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="khyati-bookType">
+          <option value="Rent">For Rent</option>
+          <option value="Lend">Free Lending</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price (₹/week) — leave 0 for free lending</label>
+        <input type="number" id="bce2037-bookPrice"   placeholder="0" min="0" />
+      </div>
+      <div class="form-group">
+        <label>Contact Info</label>
+        <input type="text"   id="khyati-bookContact" placeholder="Phone or email" />
+      </div>
+      <div class="modal-error hidden" id="bce2037-bookError"></div>
+      <button class="btn-primary btn-full" onclick="KHYATICHAKRABORTY_handleAddBook()">Submit Listing</button>
+    </div>
+  </div>
+
+  <!-- Note Detail Modal -->
+  <div class="modal-overlay hidden" id="bce2037-noteModal"
+       onclick="KHYATI_closeModalOnBg(event,'bce2037-noteModal')">
+    <div class="modal modal-wide" id="khyati-noteDetailBox">
+      <button class="modal-close" onclick="KHYATI_closeModal('bce2037-noteModal')">✕</button>
+      <div id="khyati-noteModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="bce2037-toast"></div>
+
+  <script src="24BCE2037_L1_MP_KHYATI_JS.js"></script>
+</body>
+</html>
